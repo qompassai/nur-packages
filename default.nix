@@ -61,12 +61,32 @@
   lib = import ./lib {inherit pkgs;};
   templates = {
     default = {
-      path = ./templates;
-      description = "Qompass AI package template";
+      path = ./templates/linux-x86_64;
+      description = "Qompass AI package template (defaults to the linux-x86_64 template)";
     };
-    lua-ai = {
-      path = ./templates/lang/lua;
-      description = "Qompass AI Lua template with OpenResty LuaJIT";
+    android = {
+      path = ./templates/android;
+      description = "Cross-compile for Android (aarch64-android) from a Linux host";
+    };
+    jetson-aarch64 = {
+      path = ./templates/jetson-aarch64;
+      description = "aarch64-linux packages for NVIDIA Jetson dev kits";
+    };
+    linux-x86_64 = {
+      path = ./templates/linux-x86_64;
+      description = "Native x86_64-linux package template";
+    };
+    macos = {
+      path = ./templates/macos;
+      description = "macOS packages for x86_64-darwin and aarch64-darwin";
+    };
+    windows = {
+      path = ./templates/windows;
+      description = "Cross-compile for x86_64-windows (MinGW-w64) from a Linux host";
+    };
+    iphone = {
+      path = ./templates/iphone;
+      description = "iOS (aarch64-ios) cross template - evaluation-grade, see the README limits";
     };
   };
 }
